@@ -1,0 +1,69 @@
+create database OpinionesVentasProducts;
+
+use  OpinionesVentasProducts ;
+go
+
+create table clients (
+    IdCliente varchar(15) not null primary key,
+    Nombre varchar(100) not null,
+    Email varchar(100) not null
+);
+
+
+create table products (
+    IdProducto varchar(15) not null primary key,
+    Nombre varchar(100) not null,
+    Categoria varchar(100) not null
+);
+
+
+
+create table fuente_datos (
+    IdFuente varchar(15) not null primary key,
+    TipoFuente varchar(200) not null,
+    FechaCarga date not null
+);
+
+
+
+create table social_comments (
+    IdComment varchar(15) not null primary key,
+    IdCliente varchar(15) not null,
+    IdProducto varchar(15) not null,
+    Fuente varchar(500) not null,
+    Fecha date not null,
+    Comentario varchar(500) not null,
+    foreign key (IdCliente) references clients(IdCliente),
+    foreign key (IdProducto) references products(IdProducto)
+);
+
+
+
+
+create table surveys_part1 (
+    IdOpinion int not null primary key,
+    IdCliente varchar(15) not null,
+    IdProducto varchar(15) not null,
+    Fecha date not null,
+    Comentario varchar(500) not null,
+    Clasificacion varchar(50) not null,
+    PuntajeSatisfaccion int not null,
+    Fuente varchar(200) not null,
+    foreign key (IdCliente) references clients(IdCliente),
+    foreign key (IdProducto) references products(IdProducto)
+);
+
+
+
+
+
+create table web_reviews (
+    IdReview varchar(15) not null primary key,
+    IdCliente varchar(15) not null,
+    IdProducto varchar(15) not null,
+    Fecha date not null,
+    Comentario varchar(500) not null,
+    Rating int not null,
+    foreign key (IdCliente) references clients(IdCliente),
+    foreign key (IdProducto) references products(IdProducto)
+);

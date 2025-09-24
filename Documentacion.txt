@@ -1,0 +1,54 @@
+Documentación del Proceso ETL – Sistema de Análisis de Opiniones
+1. Modelado de la Base de Datos
+
+El proyecto inició con el modelado entidad–relación (ER) en draw.io.
+En este diagrama se identificaron las principales entidades y sus relaciones:
+
+clients: información de los clientes.
+
+products: catálogo de productos y categorías.
+
+fuente_datos: registro de las fuentes de origen.
+
+social_comments: comentarios en redes sociales.
+
+surveys_part1: encuestas de satisfacción.
+
+web_reviews: reseñas web.
+
+Relaciones clave:
+
+Un cliente puede generar múltiples comentarios, encuestas y reseñas.
+
+Un producto puede recibir múltiples comentarios, encuestas y reseñas.
+
+La tabla fuente_datos se mantiene independiente como control de procedencia.
+
+
+2. Script SQL Server
+
+Se creó la base de datos OpinionesVentasProducts y las tablas correspondientes, con definición de claves primarias (PK) y claves foráneas (FK) para mantener la integridad referencial.
+
+
+
+3. Desarrollo del Pipeline ETL en Python
+
+El pipeline implementado tiene tres fases:
+
+Extracción: lectura de archivos CSV usando pandas.
+
+Transformación: limpieza de duplicados, manejo de nulos, conversión de tipos (fechas, números, cadenas) y validación de claves foráneas.
+
+Carga: inserción de datos en SQL Server mediante pyodbc, controlando errores de duplicidad o FK inválidas.
+
+
+
+4. Evidencia de Carga de Datos
+
+Se tomaron capturas de pantalla de:
+
+Archivos CSV procesados (clientes, productos, encuestas, comentarios sociales, reseñas web y fuentes de datos).
+
+Registros insertados en cada tabla.
+
+Consultas SELECT * de validación.
